@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Starbake Ordering Log</title>
+  <meta name="description" content="Accessible ordering log for Starbake branches with export to TXT and PDF." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to order form</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SB</div>
+        <div class="brand-text">
+          <h1>Starbake Ordering Log</h1>
+          <p class="muted">Quick data collection for branch ordering</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnSave" class="btn btn-secondary" type="button">Save log</button>
+        <button id="btnLoad" class="btn btn-secondary" type="button">Load log</button>
+        <button id="btnClear" class="btn btn-secondary" type="button">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section class="card" aria-labelledby="branchTitle">
+      <h2 id="branchTitle">Branch</h2>
+      <div class="form-row">
+        <label for="branch">Select branch</label>
+        <select id="branch" name="branch" aria-describedby="branchHelp">
+          <option value="">Choose…</option>
+        </select>
+        <p id="branchHelp" class="help muted">This will appear at the top of your exported order.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="orderTitle">
+      <h2 id="orderTitle">Order</h2>
+      <p class="muted">Enter quantities. Leave blank or 0 for items not needed.</p>
+
+      <form id="orderForm" novalidate>
+        <div id="categories" class="categories" role="region" aria-label="Order categories">
+          <!-- injected -->
+        </div>
+
+        <div class="notes">
+          <label for="notes">Notes / special requests (optional)</label>
+          <textarea id="notes" rows="3" placeholder="E.g. delivery time, substitutions…"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="btnCopy" class="btn" type="button">Copy summary</button>
+          <button id="btnTxt" class="btn btn-secondary" type="button">Download .txt</button>
+          <button id="btnPdf" class="btn btn-secondary" type="button">Download PDF</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle">Summary</h2>
+      <p class="muted">This is the text that gets copied/exported.</p>
+
+      <div class="summary-wrap">
+        <pre id="summary" class="summary" aria-live="polite"></pre>
+      </div>
+
+      <div class="status" role="status" aria-live="polite" id="status"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="muted">Tip: For best results, host on GitHub Pages. Works offline once loaded.</p>
+    </footer>
+  </main>
+
+  <!-- jsPDF for client-side PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" integrity="sha384-oGozgeQ7QAEo4lVJk7F1q2mL0q7Q9bGqv2mFv6j8n5B6+3zQ8m0S0Zp6f3yqQb0b" crossorigin="anonymous"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
